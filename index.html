@@ -81,7 +81,9 @@ function parseSpeech(raw){
              .replace(/ひゃく/g,"100").replace(/百/g,"100")
              .replace(/ななじゅうご/g,"75").replace(/ごじゅう/g,"50")
              .replace(/にじゅうご/g,"25").replace(/ゼロ/g,"0").replace(/れい/g,"0")
-             .replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));
+             .replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0))
+             .replace(/対照区/g,"対").replace(/たいしょうく/g,"対")
+             .replace(/(タイ|たい|鯛|体)(の|株|区)/g,"対$2");
   for(const [k,v] of Object.entries(KANJI)) s = s.split(k).join(v);
 
   const numMatch = s.match(/(\d+)番/);
